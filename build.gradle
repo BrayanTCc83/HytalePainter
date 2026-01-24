@@ -1,0 +1,94 @@
+buildscript {
+    /* ---------- Buildscript (classpath) ---------- */
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath "io.github.cdimascio:dotenv-java:3.0.0"
+    }
+}
+
+/* ---------- Plugins (DEBE IR AQUÍ) ---------- */
+plugins {
+    id 'java'
+}
+
+/* ---------- Dotenv (DESPUÉS de plugins) ---------- */
+def dotenv = io.github.cdimascio.dotenv.Dotenv.configure()
+        .directory(rootDir.absolutePath)
+        .ignoreIfMissing()
+        .load()
+
+/* ---------- Project info ---------- */
+group = 'btellez948.mods'
+version = dotenv.get("VERSION") ?: '0.0'
+
+def modName = 'HytalePainter'
+def serverPluginsDir = dotenv.get("HYTALE_MODS_DIR") ?: "./"
+
+/* ---------- Java ---------- */
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+/* ---------- Repositories ---------- */
+repositories {
+    maven {
+        url = uri("https://maven.hytale.com/release")
+    }
+    maven {
+        url = uri("https://maven.hytale.com/pre-release")
+    }
+    mavenCentral() // siempre conviene mantenerlo
+}
+
+/* ---------- Dependencies ---------- */
+dependencies {
+    compileOnly "com.hypixel.hytale:Server:2026.01.22-6f8bdbdc4"
+}
+
+/* ---------- Encoding ---------- */
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+/* ---------- Resources ---------- */
+processResources {
+    inputs.properties([
+        version: project.version,
+        group  : project.group,
+        modName: modName,
+        serverPluginsDir: serverPluginsDir,
+    ])
+
+    filesMatching("manifest.json") {
+        expand(
+            version: project.version,
+            group  : project.group,
+            modName: modName,
+            serverPluginsDir: serverPluginsDir,
+        )
+    }
+}
+
+/* ---------- JAR ---------- */
+jar {
+    archiveBaseName.set(modName)
+    archiveVersion.set("")
+}
+
+/* ---------- Deploy ---------- */
+tasks.register('deployPlugin', Copy) {
+    dependsOn build
+
+    from layout.buildDirectory.file("libs/${modName}.jar")
+    into serverPluginsDir
+    
+    doNotTrackState("Deploying to external directory")
+
+    doLast {
+        println "Mod ${modName} exports to ${serverPluginsDir}"
+    }
+}
