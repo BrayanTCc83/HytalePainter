@@ -1,0 +1,40 @@
+{
+    "MaxStack": 1,
+    "Icon": "Icons/Items/Blocks/Tripod_With_Canvas.png",
+    "Categories": [
+        "Blocks.Crafting"
+    ],
+    "PlayerAnimationsId": "Block",
+    "Set": "Wood",
+    "TranslationProperties": {
+        "Name": "items.Tripod_With_Canvas.name",
+        "Description": "items.Tripod_With_Canvas.description"
+    },
+    "BlockType": {
+        "Material": "Solid",
+        "DrawType": "Model",
+        "CustomModel": "Blocks/Benches/Tripod_With_Canvas.blockymodel",
+        "CustomModelScale": 2.0,
+        "CustomModelTexture": [
+            {
+                "Texture": "BlockTextures/Benches/Tripod_With_Canvas.png",
+                "Weight": 1
+            }
+        ],
+        "VariantRotation": "NESW",
+        "FlipType": "Symmetric",
+        "BlockSoundSetId": "Wood",
+        "PlacementSettings": {
+            "AllowRotationKey": true,
+            "PlaceInEmptyBlocks": true
+        },
+        "Flags": {
+            "IsUsable": true,
+            "IsStackable": false
+        },
+        "AllowsMultipleUsers": true,
+        "SupportDropType": "Break",
+        "BlockParticleSetId": "Wood",
+        "ParticleColor": "#6e4a2f"
+    }
+}

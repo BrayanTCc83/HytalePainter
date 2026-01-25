@@ -1,8 +1,9 @@
 {
+    "Id": "${modId}",
     "Group": "${group}",
     "Name": "${modName}",
     "Version": "${version}",
-    "Description": "This is a Mod that implement  the capacity of paint and save paintingsh",
+    "Description": "This is a Mod that implement  the capacity of paint and save painting",
     "Authors": [
         {
             "Name": "btellez948",
@@ -12,9 +13,12 @@
     ],
     "Website": "http://www.brayantellez.com/es/hytale/mods/${modName}",
     "ServerVersion": "*",
-    "Dependencies": {},
+    "Dependencies": {
+        "Hytale:EntityModule": "*",
+        "Hytale:BlockModule": "*"
+    },
     "OptionalDependencies": {},
     "DisabledByDefault": false,
-    "IncludesAssetPack": false,
+    "IncludesAssetPack": true,
     "Main": "${group}.hytalepainter.${modName}"
 }

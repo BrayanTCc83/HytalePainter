@@ -1,0 +1,17 @@
+{
+    "Station": "Bench_WorkBench",
+    "Result": {
+        "Item": "Tripod_With_Canvas",
+        "Count": 1
+    },
+    "Ingredients": [
+        {
+            "Item": "Wood_Ash_Trunk",
+            "Count": 3
+        },
+        {
+            "Item": "Ingredient_Bolt_Linen",
+            "Count": 4
+        }
+    ]
+}

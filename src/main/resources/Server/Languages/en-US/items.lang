@@ -1,0 +1,6 @@
+Tripod_With_Canvas.name = Tripod with Canvas
+Tripod_With_Canvas.description = This block enable you to paint into a canvas any paint you want and then save it as a usable canvas
+Tripod_Without_Canvas.name = Tripod without Canvas
+Tripod_Without_Canvas.description = In this block you can put a Canvas to paint
+Canvas.name = Canvas
+Canvas.description = This block is decorative you can put it into a Tripod Without Canvas to paint or put at a wall.

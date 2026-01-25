@@ -23,8 +23,10 @@ def dotenv = io.github.cdimascio.dotenv.Dotenv.configure()
 group = 'btellez948.mods'
 version = dotenv.get("VERSION") ?: '0.0'
 
+def modId = 'hytale_painter'
 def modName = 'HytalePainter'
 def serverPluginsDir = dotenv.get("HYTALE_MODS_DIR") ?: "./"
+def latestApiVersion = dotenv.get("LATEST_API_VERSION") ?: "2026.01.22-6f8bdbdc4"
 
 /* ---------- Java ---------- */
 java {
@@ -46,7 +48,7 @@ repositories {
 
 /* ---------- Dependencies ---------- */
 dependencies {
-    compileOnly "com.hypixel.hytale:Server:2026.01.22-6f8bdbdc4"
+    compileOnly "com.hypixel.hytale:Server:${latestApiVersion}"
 }
 
 /* ---------- Encoding ---------- */
@@ -60,6 +62,8 @@ processResources {
         version: project.version,
         group  : project.group,
         modName: modName,
+        modId: modId,
+        latestApiVersion: latestApiVersion,
         serverPluginsDir: serverPluginsDir,
     ])
 
@@ -68,6 +72,8 @@ processResources {
             version: project.version,
             group  : project.group,
             modName: modName,
+            modId: modId,
+            latestApiVersion: latestApiVersion,
             serverPluginsDir: serverPluginsDir,
         )
     }
@@ -89,6 +95,6 @@ tasks.register('deployPlugin', Copy) {
     doNotTrackState("Deploying to external directory")
 
     doLast {
-        println "Mod ${modName} exports to ${serverPluginsDir}"
+        println "Mod ${modName} with version ${version} exports to ${serverPluginsDir} compiled with ${latestApiVersion}"
     }
 }
