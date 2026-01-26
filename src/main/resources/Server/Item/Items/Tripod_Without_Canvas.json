@@ -2,7 +2,7 @@
     "MaxStack": 1,
     "Icon": "Icons/Items/Blocks/Tripod_Without_Canvas.png",
     "Categories": [
-        "Blocks.Crafting"
+        "Furniture.Benches"
     ],
     "PlayerAnimationsId": "Block",
     "Set": "Wood",
@@ -36,5 +36,40 @@
         "SupportDropType": "Break",
         "BlockParticleSetId": "Wood",
         "ParticleColor": "#6e4a2f"
+    },
+    "Recipe": {
+        "Input": [
+            {
+                "ResourceTypeId": "Wood_Trunk",
+                "Quantity": 5
+            },
+            {
+                "ItemId": "Ingredient_Fibre",
+                "Quantity": 4
+            }
+        ],
+        "Output": [
+            {
+                "ItemId": "Tripod_Without_Canvas",
+                "Quantity": 1
+            }
+        ],
+        "PrimaryOutput": {
+            "ItemId": "Tripod_Without_Canvas",
+            "Quantity": 1
+        },
+        "OutputQuantity": 1,
+        "TimeSeconds": 2.0,
+        "KnowledgeRequired": false,
+        "BenchRequirement": [
+            {
+                "Id": "Workbench",
+                "RequiredTierLevel": 1,
+                "Type": "Crafting",
+                "Categories": [
+                    "Workbench_Crafting"
+                ]
+            }
+        ]
     }
 }

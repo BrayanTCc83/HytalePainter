@@ -2,7 +2,7 @@
     "MaxStack": 1,
     "Icon": "Icons/Items/Blocks/Tripod_With_Canvas.png",
     "Categories": [
-        "Blocks.Crafting"
+        "Furniture.Benches"
     ],
     "PlayerAnimationsId": "Block",
     "Set": "Wood",

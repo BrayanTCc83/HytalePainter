@@ -2,7 +2,7 @@
     "MaxStack": 1,
     "Icon": "Icons/Items/Decorative/Canvas.png",
     "Categories": [
-        "Blocks.Crafting"
+        "Blocks.Deco"
     ],
     "PlayerAnimationsId": "Block",
     "Set": "Wood",
@@ -36,5 +36,36 @@
         "SupportDropType": "Break",
         "BlockParticleSetId": "Wood",
         "ParticleColor": "#6e4a2f"
+    },
+    "Recipe": {
+        "Input": [
+            {
+                "ItemId": "Ingredient_Bolt_Cotton",
+                "Quantity": 4
+            }
+        ],
+        "Output": [
+            {
+                "ItemId": "Canvas",
+                "Quantity": 1
+            }
+        ],
+        "PrimaryOutput": {
+            "ItemId": "Canvas",
+            "Quantity": 2
+        },
+        "OutputQuantity": 1,
+        "TimeSeconds": 2.0,
+        "KnowledgeRequired": false,
+        "BenchRequirement": [
+            {
+                "Id": "Workbench",
+                "RequiredTierLevel": 1,
+                "Type": "Crafting",
+                "Categories": [
+                    "Workbench_Tinkering"
+                ]
+            }
+        ]
     }
 }
