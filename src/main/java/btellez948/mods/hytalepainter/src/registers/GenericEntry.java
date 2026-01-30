@@ -1,0 +1,23 @@
+package btellez948.mods.hytalepainter.src.registers;
+
+import java.lang.reflect.Field;
+
+import com.hypixel.hytale.codec.builder.BuilderCodec;
+
+public abstract class GenericEntry<T> {
+    public final Class<T> clazz;
+    public final String name;
+    public final String id;
+    public final BuilderCodec<T> codec;
+
+    public GenericEntry(Class<T> clazz) throws NoSuchFieldException, IllegalAccessException {
+        this.clazz = clazz;
+        this.name = clazz.getSimpleName();
+        Field codecField = clazz.getDeclaredField("CODEC");
+        codecField.setAccessible(true);
+        codec = (BuilderCodec<T>) codecField.get(null);
+        Field idField = clazz.getDeclaredField("Id");
+        idField.setAccessible(true);
+        id = (String) idField.get(null);
+    }
+}

@@ -10,6 +10,8 @@ import javax.annotation.Nullable;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.ComponentType;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
@@ -17,9 +19,9 @@ import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import btellez948.mods.hytalepainter.src.blocks.Canvas;
 import btellez948.mods.hytalepainter.src.blocks.TripodWithCanvas;
 import btellez948.mods.hytalepainter.src.blocks.TripodWithoutCanvas;
+import btellez948.mods.hytalepainter.src.interactions.AddCanvasToTripodInteraction;
 import btellez948.mods.hytalepainter.src.registers.ComponentEntry;
-import btellez948.mods.hytalepainter.src.systems.InitializerSystem;
-import btellez948.mods.hytalepainter.src.systems.PutBlockSystem;
+import btellez948.mods.hytalepainter.src.registers.InteractionEntry;
 
 public class HytalePainter extends JavaPlugin {
     protected static HytalePainter instance;
@@ -40,6 +42,14 @@ public class HytalePainter extends JavaPlugin {
             entry.codec
         );
         componentTypes.put(entry.name, componentType);
+    }
+
+    private void registerEntry(InteractionEntry entry) {
+        this.getCodecRegistry(Interaction.CODEC).register(
+            entry.id,
+            entry.clazz,
+            entry.codec
+        );
     }
 
     @Override
@@ -69,13 +79,16 @@ public class HytalePainter extends JavaPlugin {
             e.printStackTrace();
         }
         try {
-            LOGGER.atInfo().log("Setting up Systems");
-            LOGGER.atInfo().log("Registering system " + PutBlockSystem.class.getSimpleName());
-            this.getChunkStoreRegistry().registerSystem(new PutBlockSystem());
-            LOGGER.atInfo().log("Registering system " + InitializerSystem.class.getSimpleName());
-            this.getChunkStoreRegistry().registerSystem(new InitializerSystem());
+            LOGGER.atInfo().log("Setting up Interactions");
+            List<InteractionEntry<? extends SimpleInstantInteraction>> INTERACTIONS = List.of(
+                new InteractionEntry<>(AddCanvasToTripodInteraction.class)
+            );
+            for(InteractionEntry<? extends SimpleInstantInteraction> entry: INTERACTIONS) {
+                LOGGER.atInfo().log("Register interaction: " + entry.name + " as " + entry.id);
+                this.registerEntry(entry);
+            }
         } catch(Exception e) {
-            LOGGER.atSevere().log("The systems couldn't be registered.");
+            LOGGER.atSevere().log("The Interactions couldn't be registered.");
             e.printStackTrace();
         }
         LOGGER.atInfo().log("Set up");

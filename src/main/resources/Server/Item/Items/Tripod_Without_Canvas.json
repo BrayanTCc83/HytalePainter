@@ -29,13 +29,22 @@
             "PlaceInEmptyBlocks": true
         },
         "Flags": {
-            "IsUsable": true,
+            "IsUsable": false,
             "IsStackable": false
         },
         "AllowsMultipleUsers": true,
         "SupportDropType": "Break",
         "BlockParticleSetId": "Wood",
-        "ParticleColor": "#6e4a2f"
+        "ParticleColor": "#6e4a2f",
+        "Interactions": {
+            "Secondary": {
+                "Interactions": [
+                    {
+                        "Type": "Add_Canvas_To_Tripod"
+                    }
+                ]
+            }
+        }
     },
     "Recipe": {
         "Input": [
